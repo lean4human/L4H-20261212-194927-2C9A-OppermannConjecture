@@ -31,8 +31,8 @@
         "locator": "Page 174, the closing sentence of the paragraph on Legendre. Oppermann dates his original lecture to 9 March 1877.",
         "path": "README.md",
         "prior_credit": "Ludvig Oppermann posed both prime-existence claims together. Ferreira’s 2026 preprint asserts an eventual result whose proof uses a false analytic-extension proposition. Visser’s Sierpiński matrix result gives finite coverage.",
-        "revision": "b78955b64e2ce2ce58e5f95890a3d47818886739",
-        "sha256": "9c0d5bdb0a7bea04417c2b04aa8525aab9a36cf28618abc4ed47726f191546fb"
+        "revision": "6afbde48f6df762fc564db72ef4605253bd28a9e",
+        "sha256": "342c9ce41c18f22c24ade13a6cb6e07eb87b3c8f8da39077d0f1c2ff3df6f0bf"
       },
       "state": "preparing",
       "target_digest": "c1436b9beb54030162daf465186f87d5848650cf28ebc29e616e1951678b7b3b"
