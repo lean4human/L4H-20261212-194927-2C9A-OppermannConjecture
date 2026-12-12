@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural numbers zero and one are outside the hypothesis, and two is included. Including n = 1 would make the first existence assertion fail because (1, 2) contains no integer.",
+      "clause": "index",
+      "conclusion": "For each admitted n the implication yields a conjunction of two separate existential prime assertions.",
+      "definitions": "An integer greater than one is represented by exactly one natural number at least two. The inequality 1 < n in the target is equivalent to n ≥ 2 in the frozen assumptions.",
+      "dependencies": "The domain comparison uses only the usual order on the integers and natural numbers. The target imports Mathlib for the mathematical vocabulary, including Nat.Prime.",
+      "hypotheses": "The implication assumes only 1 < n. It places no finite upper bound or eventual threshold on the index.",
+      "nonvacuity": "The index n = 2 activates the implication, and its two interval claims hold with witnesses 5 and 7.",
+      "quantifiers": "The universal binder covers every natural number n and requires both prime witnesses for every n that satisfies 1 < n.",
+      "scope_and_credit": "Oppermann writes that the assertion concerns an integer greater than one in the Legendre paragraph on page 174. The 1882 paper dates his earlier presentation to 9 March 1877. The fixed upstream theorem also uses a natural number at least two and declares the claim open. https://books.google.com/books?id=UQgXAAAAYAAJ&pg=RA1-PA174 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/Oppermann.lean",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both n² and n(n + 1) are composite for n at least two, and both are excluded by the strict comparisons. At the least admissible n the endpoints are four and six.",
+      "clause": "lower-interval",
+      "conclusion": "A prime p lies strictly between n² and the product n(n + 1), which is Oppermann’s interval to the right of m² at m = n.",
+      "definitions": "Nat.Prime p requires p to be prime. The strict comparisons n² < p and p < n(n + 1) express membership in the lower open interval.",
+      "dependencies": "At λ = 1/2, a positive prime count on (x, x + √x] for all sufficiently large x would give this conjunct at x = n² because the right endpoint n(n + 1) is composite. For Ferreira’s τ at this parameter, its Mellin transform equals Γ(z)Φ((1 + z)/2)/2 for real z > 1, where Φ(u) is the sum of (log p)p⁻ᵘ over primes. In the logarithmic derivative of the zeta Euler product, the prime square term is Φ(2u). Near u = 1/2 the logarithmic derivative is bounded since ζ(1/2) is nonzero, and the terms for higher prime powers stay bounded by absolute convergence. Subtracting the prime square term gives Φ((1 + z)/2) = −1/z + O(1) as positive z tends to zero. Multiplication by Γ(z)/2 gives double pole growth with leading term −1/(2z²). Boundedness of τ(s) − 1/s near zero would give at most simple pole growth by splitting the Mellin integral at one and subtracting 1/s on (0, 1). This contradicts Proposition 2.18 at the square root scale used in the cited argument. https://arxiv.org/html/2307.08725v4#S2.Thmtheorem18 https://github.com/google-deepmind/formal-conjectures/issues/8902",
+      "hypotheses": "The witness is required for every natural n at least two under the common implication.",
+      "nonvacuity": "At n = 2, the prime 5 satisfies 4 < 5 < 6.",
+      "quantifiers": "For every allowed n there is a natural number p satisfying the three predicates of the first conjunct.",
+      "scope_and_credit": "The original right-hand clause is due to Oppermann. Ferreira v4 derives an eventual claim from Theorem 2.19 and Proposition 2.18, and the merged Formal Conjectures correction restores its open classification after identifying the obstruction in that argument. https://books.google.com/books?id=UQgXAAAAYAAJ&pg=RA1-PA174 https://arxiv.org/html/2307.08725v4#S4.p18.1 https://github.com/google-deepmind/formal-conjectures/pull/9002",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The frozen common product and the square on the right are excluded and composite. Shifting the original left-hand interval to n = m − 1 leaves m = 2 to be checked separately. The endpoint 2 of the original interval (2, 4) is prime and excluded, and the interior witness is 3.",
+      "clause": "upper-interval",
+      "conclusion": "A prime q lies strictly between n(n + 1) and (n + 1)². The two conjuncts also force p < q because their witnesses lie on opposite sides of n(n + 1).",
+      "definitions": "Nat.Prime q requires q to be prime. The comparisons n(n + 1) < q and q < (n + 1)² express membership in the upper open interval.",
+      "dependencies": "For a matrix of size m = n + 1, Visser’s row formula gives the top row as n(n + 1) + 1 through (n + 1)², and the next row as n² through n(n + 1). The composite endpoints imply that primes in those rows witness the two strict intervals. An eventual positive prime count at x = n(n + 1) with λ = 1/2 would also give the upper witness since √(n(n + 1)) < n + 1, but the proof cited for that prime count uses the failed analytic extension. https://arxiv.org/html/2512.22413v2#S1 https://arxiv.org/html/2307.08725v4#S4.p18.1 https://github.com/google-deepmind/formal-conjectures/pull/9002",
+      "hypotheses": "The witness is required for every natural n at least two. The original left-hand interval is used at m = n + 1, which meets the original requirement m > 1.",
+      "nonvacuity": "At the least permitted frozen index n = 2, the prime 7 satisfies 6 < 7 < 9.",
+      "quantifiers": "For every allowed n there is a natural number q satisfying the three predicates of the second conjunct.",
+      "scope_and_credit": "Visser’s Theorem 1 verifies every matrix size m from 2 through 10,070,368,414. Both frozen prime witnesses therefore follow for n from 2 through 10,070,368,413. The index 10,070,368,414 would require the next matrix size in this argument and lies beyond that theorem’s stated bound. https://arxiv.org/html/2512.22413v2#S3.SS1",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "992c99919047d5c9ea78624e29f6baca8d5529ca680a2a14414a686badeb9e4a",
+  "repository": "lean4human/L4H-20261212-194927-2C9A-OppermannConjecture",
+  "reviewer_operation": "site-review-vGgO8dwAvfjIB59SBh9SfskOyW7MDnLCeeD40kUdrxY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Ludvig Oppermann’s “Om vor Kundskab om Primtallenes Mængde mellem givne Grændser” is dated 1882 on the printed pages. The last sentence of the Legendre paragraph on page 174 reports the unpublished lecture of 9 March 1877 and calls the two prime existence assertions still unproved. For every integer m > 1, it asks for a prime in each of (m(m − 1), m²) and (m², m(m + 1)). In the forward direction evaluate the right-hand clause at m = n and the left-hand clause at m = n + 1. Conversely, the frozen first conjunct at n = m gives the original right-hand clause, and its second conjunct at n = m − 1 gives the original left-hand clause for m ≥ 3. The original left-hand clause at m = 2 holds directly because 2 < 3 < 4 and 3 is prime. For every frozen n ≥ 2, all three endpoints are composite and the Lean comparisons expressly exclude them. The endpoints in the original form are also composite except for m(m − 1) = 2 when m = 2. The original wording places the prime between the endpoints, so the boundary check uses the interior prime 3. The two frozen conjuncts are equivalent to the full original assertion. A proof yields both original clauses everywhere, and a disproof gives an admissible index and a failed interval clause. https://books.google.com/books?id=UQgXAAAAYAAJ&pg=RA1-PA174\n\nFerreira v4, Section 4, claims the eventual case and expressly asks about every index from two onward. Its cited argument fails at the square root scale. Visser v2, Section 3.1, Theorem 1, yields both frozen conjuncts for 2 ≤ n ≤ 10,070,368,413. Neither source supplies a proof or counterexample for the universal statement. The saved references accordingly credit Oppermann as the originator, cite the 3 December 2026 correction as open-as-of, and cite the two preprints as background. The pinned Formal Conjectures declarations are open statements with sorry placeholders. https://arxiv.org/html/2307.08725v4#S4.p18.1 https://arxiv.org/html/2512.22413v2#S3.SS1 https://github.com/google-deepmind/formal-conjectures/pull/9002 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/Oppermann.lean",
+  "source_digest": "342c9ce41c18f22c24ade13a6cb6e07eb87b3c8f8da39077d0f1c2ff3df6f0bf",
+  "target_id": "proposition"
+}
