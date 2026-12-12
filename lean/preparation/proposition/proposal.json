@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n>1$",
+      "id": "index",
+      "lean_fragment": "∀ n : ℕ, 1 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each of the two open intervals $(n^2,n(n+1))$",
+      "id": "lower-interval",
+      "lean_fragment": "(∃ p : ℕ, Nat.Prime p ∧ n ^ 2 < p ∧ p < n * (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(n(n+1),(n+1)^2)$ contain at least one prime?",
+      "id": "upper-interval",
+      "lean_fragment": "(∃ q : ℕ, Nat.Prime q ∧ n * (n + 1) < q ∧ q < (n + 1) ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6afbde48f6df762fc564db72ef4605253bd28a9e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement gives each open interval its own prime witness and specifies the smallest allowed index. A counterexample consists of an allowed index at which one of the intervals has no prime.",
+      "credit": "Ludvig Oppermann recorded both prime existence claims in print in 1882 and recalled presenting them in a lecture on 9 March 1877. Matt Visser’s result on Sierpiński matrices verifies both intervals over a finite range. Luan Alberto Ferreira’s preprint claims the eventual case using an analytic extension that fails at the square root scale.",
+      "motivation": "Consecutive squares divide the integers into blocks. Oppermann asks whether each block contains a prime on each side of the product of the two consecutive integers, regardless of how large those integers are.",
+      "statement": "For every integer $n>1$, does each of the two open intervals $(n^2,n(n+1))$ and $(n(n+1),(n+1)^2)$ contain at least one prime?",
+      "title": "Oppermann’s conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 命题分别为两个开区间要求素数见证，并明确下标从二开始。要给出反例，只需找出一个允许的下标，使其中一个区间没有素数。",
+      "credit": "路德维格·奥珀曼在一八八二年的论文中记下这两项素数存在断言，并回述自己于一八七七年三月九日的讲演中提出此事。马特·维瑟的谢尔宾斯基矩阵结果验证了有限范围内的两段。卢安·阿尔贝托·费雷拉的预印本声称充分大时成立，但所依赖的解析延拓在平方根尺度失效。",
+      "motivation": "相邻的平方数把整数分成一段一段。奥珀曼问，无论取多大的下标，每段在两个相邻整数乘积的两侧是否都能找到素数。",
+      "statement": "对每个整数 $n>1$，两个开区间 $(n^2,n(n+1))$ 和 $(n(n+1),(n+1)^2)$ 是否各含至少一个素数？",
+      "title": "奥珀曼猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-194927-2C9A-OppermannConjecture",
+  "review_scope": {
+    "boundary_cases": "The minimum index is two. The numbers n², n(n + 1), and (n + 1)² are composite for every permitted n, and the strict inequalities explicitly exclude all three. At n = 1 the lower interval (1, 2) would contain no integer.",
+    "correspondence": {
+      "conclusion": "Each admissible n has a prime strictly between n² and n(n + 1) and a prime strictly between n(n + 1) and (n + 1)².",
+      "correspondence": "Take the original right-of-square clause at m = n and the left-of-square clause at m = n + 1. In the reverse direction take the frozen lower interval at n = m and the frozen upper interval at n = m − 1 when m ≥ 3. For m = 2, the original left interval is (2, 4), where 3 is prime.",
+      "definitions": "Nat.Prime expresses ordinary primality for natural numbers. Strict inequalities place the two witnesses inside their respective open intervals.",
+      "hypotheses": "The only hypothesis is that the index is an integer greater than one. This is equivalent to a natural index at least two.",
+      "reviewer": "site-review-vGgO8dwAvfjIB59SBh9SfskOyW7MDnLCeeD40kUdrxY",
+      "scope": "The source registration is an open question attributed to Oppermann. The audited later sources supply a bounded range or an unsupported eventual claim, so the saved references have no complete proof or solution role. The fixed Formal Conjectures file records the general and eventual statements as open. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/Oppermann.lean",
+      "source_statement": "Oppermann’s 1882 paper, page 174, gives both prime existence clauses about each integer m > 1, between m(m − 1) and m² and between m² and m(m + 1). In the same paragraph he dates the presentation of this then unproved empirical assertion to 9 March 1877. https://books.google.com/books?id=UQgXAAAAYAAJ&pg=RA1-PA174"
+    },
+    "dependencies": "The target uses Mathlib’s Nat.Prime and the usual natural number operations and order. Its statement depends on no prime gap bound, computation, or analytic hypothesis.",
+    "domains": "The index and both prime witnesses are natural numbers. Positive integers greater than one give exactly the same permitted indices.",
+    "nonvacuity": "At n = 2 the prime 5 lies in (4, 6) and the prime 7 lies in (6, 9).",
+    "preparer": "site-publication-6afbde48f6df762fc564db72ef4605253bd28a9e",
+    "reviewer": "site-review-vGgO8dwAvfjIB59SBh9SfskOyW7MDnLCeeD40kUdrxY",
+    "source_sha256": "342c9ce41c18f22c24ade13a6cb6e07eb87b3c8f8da39077d0f1c2ff3df6f0bf",
+    "target_digest": "c1436b9beb54030162daf465186f87d5848650cf28ebc29e616e1951678b7b3b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ludvig Oppermann"
+    ],
+    "locator": "Page 174, the closing sentence of the paragraph on Legendre. Oppermann dates his original lecture to 9 March 1877.",
+    "path": "README.md",
+    "prior_credit": "Ludvig Oppermann posed both prime-existence claims together. Ferreira’s 2026 preprint asserts an eventual result whose proof uses a false analytic-extension proposition. Visser’s Sierpiński matrix result gives finite coverage.",
+    "revision": "6afbde48f6df762fc564db72ef4605253bd28a9e",
+    "sha256": "342c9ce41c18f22c24ade13a6cb6e07eb87b3c8f8da39077d0f1c2ff3df6f0bf"
+  },
+  "source_digest": "342c9ce41c18f22c24ade13a6cb6e07eb87b3c8f8da39077d0f1c2ff3df6f0bf",
+  "sources": {
+    "README.md": {
+      "sha256": "342c9ce41c18f22c24ade13a6cb6e07eb87b3c8f8da39077d0f1c2ff3df6f0bf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 1 < n →\n  (∃ p : ℕ, Nat.Prime p ∧ n ^ 2 < p ∧ p < n * (n + 1)) ∧\n  (∃ q : ℕ, Nat.Prime q ∧ n * (n + 1) < q ∧ q < (n + 1) ^ 2)\n)\n",
+    "state": "preparing",
+    "target_digest": "c1436b9beb54030162daf465186f87d5848650cf28ebc29e616e1951678b7b3b"
+  },
+  "target_id": "proposition"
+}
