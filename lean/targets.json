@@ -24,6 +24,30 @@
           "value": "形式化命题要求对每个允许的下标，在相邻平方数之间的两个相邻开区间内各给出一个素数见证，明确了证明与否证的目标。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimum index is two. The numbers n², n(n + 1), and (n + 1)² are composite for every permitted n, and the strict inequalities explicitly exclude all three. At n = 1 the lower interval (1, 2) would contain no integer.",
+        "correspondence": {
+          "conclusion": "Each admissible n has a prime strictly between n² and n(n + 1) and a prime strictly between n(n + 1) and (n + 1)².",
+          "correspondence": "Take the original right-of-square clause at m = n and the left-of-square clause at m = n + 1. In the reverse direction take the frozen lower interval at n = m and the frozen upper interval at n = m − 1 when m ≥ 3. For m = 2, the original left interval is (2, 4), where 3 is prime.",
+          "definitions": "Nat.Prime expresses ordinary primality for natural numbers. Strict inequalities place the two witnesses inside their respective open intervals.",
+          "hypotheses": "The only hypothesis is that the index is an integer greater than one. This is equivalent to a natural index at least two.",
+          "reviewer": "site-review-vGgO8dwAvfjIB59SBh9SfskOyW7MDnLCeeD40kUdrxY",
+          "scope": "The source registration is an open question attributed to Oppermann. The audited later sources supply a bounded range or an unsupported eventual claim, so the saved references have no complete proof or solution role. The fixed Formal Conjectures file records the general and eventual statements as open. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/Oppermann.lean",
+          "source_statement": "Oppermann’s 1882 paper, page 174, gives both prime existence clauses about each integer m > 1, between m(m − 1) and m² and between m² and m(m + 1). In the same paragraph he dates the presentation of this then unproved empirical assertion to 9 March 1877. https://books.google.com/books?id=UQgXAAAAYAAJ&pg=RA1-PA174"
+        },
+        "dependencies": "The target uses Mathlib’s Nat.Prime and the usual natural number operations and order. Its statement depends on no prime gap bound, computation, or analytic hypothesis.",
+        "domains": "The index and both prime witnesses are natural numbers. Positive integers greater than one give exactly the same permitted indices.",
+        "evidence": {
+          "audit_sha256": "dec88d82e05ab349dfd68bf3d90e03641e2509e9deb53e87c41c5f5c5fe95503",
+          "owner_pull_request": 1,
+          "proposal_sha256": "992c99919047d5c9ea78624e29f6baca8d5529ca680a2a14414a686badeb9e4a"
+        },
+        "nonvacuity": "At n = 2 the prime 5 lies in (4, 6) and the prime 7 lies in (6, 9).",
+        "preparer": "site-publication-6afbde48f6df762fc564db72ef4605253bd28a9e",
+        "reviewer": "site-review-vGgO8dwAvfjIB59SBh9SfskOyW7MDnLCeeD40kUdrxY",
+        "source_sha256": "342c9ce41c18f22c24ade13a6cb6e07eb87b3c8f8da39077d0f1c2ff3df6f0bf",
+        "target_digest": "c1436b9beb54030162daf465186f87d5848650cf28ebc29e616e1951678b7b3b"
+      },
       "source": {
         "authors": [
           "Ludvig Oppermann"
@@ -34,7 +58,7 @@
         "revision": "6afbde48f6df762fc564db72ef4605253bd28a9e",
         "sha256": "342c9ce41c18f22c24ade13a6cb6e07eb87b3c8f8da39077d0f1c2ff3df6f0bf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c1436b9beb54030162daf465186f87d5848650cf28ebc29e616e1951678b7b3b"
     }
   }
